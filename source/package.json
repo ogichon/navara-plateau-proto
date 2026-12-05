@@ -10,9 +10,9 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@navaramap/three": "^0.2.1",
-    "@navaramap/three-default-plugin": "^0.2.1",
-    "@navaramap/three-plugins": "^0.2.1",
+    "@navaramap/three": "^0.3.1",
+    "@navaramap/three-default-plugin": "^0.3.1",
+    "@navaramap/three-plugins": "^0.3.1",
     "postprocessing": "^6.39.6",
     "puppeteer-core": "^25.16.0",
     "three": "^0.187.0",

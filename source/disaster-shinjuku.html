@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DISASTER SHINJUKU — 新宿区の防災マップ（Re:Earth CMS × Navara）</title>
+  <style>
+    html,body,#app{margin:0;width:100%;height:100%;overflow:hidden;background:#0b0e12;color:#e8e4da;font-family:system-ui,sans-serif}
+    header{position:absolute;top:24px;left:24px;z-index:2;max-width:calc(100% - 48px);pointer-events:none;
+      text-shadow:0 1px 6px rgba(0,0,0,.55)}
+    h1{font-size:17px;font-weight:400;letter-spacing:.18em;margin:0 0 4px}
+    .tagline{font-size:11px;line-height:1.6;margin:0;max-width:520px;color:#d8dee6}
+    #layers{position:absolute;left:24px;bottom:24px;z-index:2;background:rgba(10,14,18,.78);
+      border:1px solid #3c4652;border-radius:4px;padding:10px 14px;font-size:12px;line-height:1.9;min-width:210px}
+    #layers h2{font-size:11px;font-weight:400;letter-spacing:.18em;margin:0 0 4px;color:#c8d2de}
+    #layers .row{display:flex;align-items:center;gap:8px}
+    #layers .row label{display:flex;align-items:center;gap:8px;cursor:pointer;flex:1}
+    #layers .sw{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+    #layers .count{color:#9fb0c0;margin-left:auto;padding-left:12px}
+    #layers .src{color:#7d8ea1;font-size:11px}
+    #layers input[type="checkbox"],#layers input[type="radio"]{accent-color:#c8d2de;flex:none}
+    #layers h2.bm{margin-top:10px}
+    #status{color:#c8d2de;font-size:11px;line-height:1.6;white-space:pre-line;margin:10px 0 0}
+    .credits{color:#7d8ea1;font-size:10px;line-height:1.5;margin:6px 0 0}
+    @media (max-width:639px){
+      header{top:12px;left:12px;max-width:calc(100% - 24px)}
+      h1{font-size:13px;letter-spacing:.1em}
+      .tagline{display:none}
+      #layers{left:12px;bottom:12px;min-width:0;max-width:calc(100% - 24px);padding:8px 10px;font-size:11px;line-height:1.7}
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <header>
+    <h1>DISASTER SHINJUKU — 新宿区の防災マップ</h1>
+    <p class="tagline">避難所・AED・公衆トイレ・指定緊急避難場所を PLATEAU 3D建物の上に色分け表示</p>
+  </header>
+  <div id="layers" aria-label="レイヤー切替と凡例"><h2>レイヤー / 凡例</h2><div id="layer-rows">読み込み中</div><h2 class="bm">ベースマップ</h2><div id="basemap-rows">読み込み中</div><p id="status" role="status">初期化中</p><p class="credits">国土交通省 Project PLATEAU 新宿区（2023） / 防災施設データ: 新宿区オープンデータ（CC BY）</p></div>
+  <script type="module" src="/src/disaster-shinjuku.ts"></script>
+</body>
+</html>

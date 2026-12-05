@@ -7,15 +7,23 @@ import { resolve } from "node:path";
 // not copy them when bundling the package, so fetches 404 — which in
 // 0.2.1 silently kills Draco decoding and therefore ALL PLATEAU B3DM
 // tiles (they require KHR_draco_mesh_compression). Copy them explicitly.
+// The file names carry a content hash that changes with every
+// @navaramap/three release — re-check them against
+// node_modules/@navaramap/three/dist/assets on every version bump.
+// (0.3.1's bundler also emits these wasm files itself with matching
+// names; the explicit copy is kept as a safety net, since a missing
+// wasm fails silently at runtime.)
 const RUNTIME_ASSETS = [
-  "draco_decoder-DsQ12WqX.wasm",
-  "navara_wasm_font_worker_bg-B4MRzeuT.wasm",
+  "draco_decoder-C7nU2fZe.wasm",
+  "navara_wasm_font_worker_bg-DE-ik3_x.wasm",
 ];
 // Same trap applies to the texture directories the runtime resolves
 // relative to the module URL (cloud shapes/weather for the volumetric
-// clouds effect, noise, water). Copy those too. (atmosphere/ is 34 MB and
+// clouds effect, noise). Copy those too. (atmosphere/ is 34 MB and
 // the sky already works without it, so it is deliberately not copied.)
-const RUNTIME_ASSET_DIRS = ["cloud", "noise", "water"];
+// 0.3.1 removed the water/ directory from the package, so it is no
+// longer listed here.
+const RUNTIME_ASSET_DIRS = ["cloud", "noise"];
 const copyRuntimeAssets = {
   name: "copy-navara-runtime-assets",
   closeBundle() {
@@ -59,6 +67,9 @@ export default defineConfig({
         terra: "terra.html",
         float: "float.html",
         ghost: "ghost.html",
+        weather: "weather.html",
+        facilities: "facilities.html",
+        disaster: "disaster-shinjuku.html",
       },
     },
   },
