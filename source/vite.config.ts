@@ -69,6 +69,7 @@ export default defineConfig({
         ghost: "ghost.html",
         weather: "weather.html",
         ghost2: "ghost2.html",
+        ghost3: "ghost3.html",
         facilities: "facilities.html",
         disaster: "disaster-shinjuku.html",
       },
