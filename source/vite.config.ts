@@ -71,6 +71,7 @@ export default defineConfig({
         ghost2: "ghost2.html",
         ghost3: "ghost3.html",
         seam: "seam.html",
+        ghost4: "ghost4.html",
         facilities: "facilities.html",
         disaster: "disaster-shinjuku.html",
       },

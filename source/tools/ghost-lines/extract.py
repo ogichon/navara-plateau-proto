@@ -11,6 +11,10 @@ Output: public/ghost-lines.json — ways intersecting the study bbox
 (Chiyoda + Chuo wards with margin), consecutive duplicate points removed,
 ways with <2 distinct points dropped, coordinates rounded to 6 decimals.
 
+An optional argv[3] overrides the study bbox as "W,S,E,N" (used for the
+ghost4 full-ring extraction, 139.690,35.615,139.790,35.748); the default
+below is unchanged, so the ghost-lines.json product is unaffected.
+
 Format: [{"y": opening_year, "l": line_id, "g": [[lng, lat], ...]}, ...]
 """
 import json
@@ -24,6 +28,8 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
 
 # Study bbox: Chiyoda (west) + Chuo (east) with margin on every side.
 W, S, E, N = 139.735, 35.645, 139.800, 35.705
+if len(sys.argv) > 3:
+    W, S, E, N = (float(v) for v in sys.argv[3].split(","))
 
 
 def main() -> None:
