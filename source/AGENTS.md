@@ -65,6 +65,7 @@ Navara × PLATEAU × Creative Coding で、**現実の都市を素材に、誰�
 
 ## 作業管理
 - 正本: GitHub Issues（repo: ogichon/navara-plateau-proto）。実験は Issue 単位で、目的・仮説・期待する見た目・実現方法・成功条件・実装状況・公開URL・判定・次アクションを記録する。
+- **上流（maplibre/navara）への Issue 起票は、公式スキル `web/navara_three/skills/navara-issue`（SKILL.md）を必ず参照する**（2026-12-09 ユーザー指示）。要点: 起票前に重複検索（キーワード＋エラー文言の完全一致）、repo のテンプレート（bug_report / feature_request）の見出しを全て維持し独自セクションを足さない、観測事実のみ・原因は実験で確認できた場合だけ file:line つきで書く、1 Issue 1問題、タイトルは症状を80字未満、英語、末尾に帰属行、**下書きをユーザーに見せて承認を得てから起票する**。
 - ローカル dev repo: `~/workspace/navara-tocho-proto/`。実験はブランチ＋worktree を分離する（`~/workspace/navara-wt-<name>/`）。同じファイルを複数エージェントが同時編集しない。**独立レビューを通過した実験はローカル main へマージし、全ページを1回のビルドで統合してからデプロイする**（2026-11-05 に AWAKENING / UNDERWATER を合流済み。ブリーフ類は docs/briefs/ に集約）
 - ドキュメント: `docs/creative-direction.md`（方向性・評価）、`docs/roadmap.md`（優先順位）、`docs/architecture.md`（技術知見）、`docs/experiments/`（実験記録）、`HANDOVER.md`（v14までの全経緯）。
 

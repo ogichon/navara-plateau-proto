@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SEAM CITY — LOD Spike</title>
+  <style>html,body,#app{color:#e4dfd4;background:#05070a;width:100%;height:100%;margin:0;font-family:system-ui,sans-serif;overflow:hidden}header{z-index:2;pointer-events:none;max-width:calc(100% - 48px);position:absolute;top:24px;left:24px}h1{letter-spacing:.25em;margin:0 0 8px;font-size:20px;font-weight:400}p{white-space:pre-line;max-width:680px;margin:6px 0;font-size:12px;line-height:1.7}#status{color:#bac3ce}.controls{z-index:3;flex-wrap:wrap;gap:8px;max-width:calc(100% - 48px);display:flex;position:absolute;bottom:24px;left:24px}.controls button{pointer-events:auto;color:#e4dfd4;letter-spacing:.12em;cursor:pointer;background:#10151bd1;border:1px solid #4a4438;border-radius:3px;padding:8px 14px;font-size:13px}.controls button[aria-pressed=true]{color:#fff3d6;background:#8a5a1d;border-color:#ffb45e}</style>
+  <script type="module" crossorigin src="./assets/seam-t23FR3BV.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three.module-SuRunUzn.js">
+  <link rel="modulepreload" crossorigin href="./assets/dist-DOYwLtVe.js">
+</head>
+<body>
+  <div id="app"></div>
+  <header>
+    <h1>SEAM CITY</h1>
+    <p>PLATEAU のバッチ属性 `_lod` を Navara の evaluator が読めるかを確かめるスパイク。千代田区＋新宿区（lod2_no_texture）を夜シーンに載せ、LOD1=琥珀の発光 / LOD2=暗い青灰で出し分ける。千代田は LOD1 が西部（麹町・半蔵門）に偏在し東部（丸の内）は LOD2 支配的——その境界が最初の絵。</p>
+    <p id="status" role="status">初期化中</p>
+    <p>国土交通省 Project PLATEAU 千代田区・新宿区（2023） / Re:Earth Terrain</p>
+  </header>
+  <div class="controls" aria-label="表示モード">
+    <button id="mLod" aria-pressed="true">LODで光らせる</button>
+    <button id="mNormal" aria-pressed="false">通常（暗色のみ）</button>
+    <button id="camReset">カメラ初期位置</button>
+  </div>
+</body>
+</html>
